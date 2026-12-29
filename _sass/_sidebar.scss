@@ -79,18 +79,21 @@
 }
 
 .author__avatar {
-  display: table-cell;
-  vertical-align: top;
+  flex: 0 0 72px;
   width: 72px;
+  height: 72px;
 
   @include breakpoint($large) {
+    flex: none;
     display: block;
     width: auto;
     height: auto;
   }
 
   img {
+    display: block;
     width: 72px;
+    min-width: 72px;
     height: 72px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -100,6 +103,7 @@
 
     @include breakpoint($large) {
       width: 164px;
+      min-width: 164px;
       height: 164px;
       max-width: 164px;
       padding: 4px;
@@ -110,12 +114,11 @@
 }
 
 .author__content {
-  display: table-cell;
-  vertical-align: top;
-  padding-left: 10px;
-  min-width: 120px;
-  // padding-right: 25px;
-  line-height: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 12px;
+  padding-right: 8px;
+  line-height: 1.25;
 
   @include breakpoint($large) {
     display: block;
@@ -166,11 +169,9 @@
 
 .author__urls-wrapper {
   position: relative;
-  display: table-cell;
-  vertical-align: middle;
+  flex: 0 0 auto;
   font-family: $sans-serif;
   z-index: 10;
-  position: relative;
   margin-left: auto;
   cursor: pointer;
 
@@ -272,10 +273,13 @@
   }
 }
 
-.author__urls_sm{
-  padding: .25em;
-  font-size: 1.75em;
-  display: block;
+.author__urls_sm {
+  padding: 0.2rem 0;
+  font-size: 1.32em;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
   a {
     color: inherit;
     text-decoration: none;
