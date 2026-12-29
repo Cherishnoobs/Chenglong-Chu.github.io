@@ -1,6 +1,84 @@
 <script>
   (function () {
-    // 1. Publication category filter
+    // 1. Light / Dark theme toggle
+    function initThemeToggle() {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+      function syncThemeMeta(theme) {
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', theme === 'dark' ? '#0b1120' : '#f6f8fc');
+        }
+        btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      }
+
+      syncThemeMeta(root.getAttribute('data-theme') || 'light');
+
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        syncThemeMeta(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch (e) {}
+      });
+    }
+
+    // 2. Scrollspy active nav link highlight
+    function initScrollSpy() {
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-section]'));
+      if (!navLinks.length) return;
+
+      var sections = navLinks.map(function (link) {
+        var id = link.getAttribute('data-nav-section');
+        return { id: id, el: document.getElementById(id), link: link };
+      }).filter(function (item) { return !!item.el; });
+
+      if (!sections.length) return;
+
+      function updateActive() {
+        var scrollPos = window.scrollY + 120;
+        var current = sections[0].id;
+        for (var i = 0; i < sections.length; i++) {
+          var top = sections[i].el.getBoundingClientRect().top + window.scrollY;
+          if (scrollPos >= top) {
+            current = sections[i].id;
+          }
+        }
+        if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+          current = sections[sections.length - 1].id;
+        }
+        sections.forEach(function (item) {
+          item.link.classList.toggle('is-active', item.id === current);
+        });
+      }
+
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    }
+
+    // 3. News expand / collapse older updates
+    function initNewsToggle() {
+      var toggle = document.getElementById('news-toggle');
+      var extras = document.querySelectorAll('.news-item.is-extra');
+      if (!toggle || !extras.length) return;
+
+      toggle.addEventListener('click', function () {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        var next = !expanded;
+        toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+        extras.forEach(function (item) {
+          item.classList.toggle('is-visible', next);
+        });
+        toggle.querySelector('.news-toggle-label').textContent = next
+          ? 'Show less'
+          : 'Show earlier news (' + extras.length + ')';
+      });
+    }
+
+    // 4. Publication category filter
     function initPubFilters() {
       var buttons = document.querySelectorAll('.pub-filter-btn');
       var items = document.querySelectorAll('.publication-item');
@@ -23,7 +101,7 @@
       });
     }
 
-    // 2. Progressive live-update from google-scholar-stats branch (never overrides snapshot with blank/older data)
+    // 5. Progressive live-update from google-scholar-stats branch
     function upgradeScholarStats() {
       {% if site.google_scholar_stats_use_cdn %}
       var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@';
@@ -83,14 +161,18 @@
         });
     }
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', function () {
-        initPubFilters();
-        upgradeScholarStats();
-      });
-    } else {
+    function boot() {
+      initThemeToggle();
+      initScrollSpy();
+      initNewsToggle();
       initPubFilters();
       upgradeScholarStats();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
     }
   })();
 </script>

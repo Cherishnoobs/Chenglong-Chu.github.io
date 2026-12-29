@@ -1,16 +1,25 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+      <nav id="site-nav" class="greedy-nav" aria-label="Primary navigation">
+        <button aria-label="Toggle navigation menu"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me" target="_self">Homepage</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item">
+            <a href="#about-me" target="_self" class="site-brand">
+              <span class="site-brand-dot" aria-hidden="true"></span>
+              <span>Chenglong Chu</span>
+            </a>
+          </li>
           {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}" target="_self">{{ link.title }}</a></li>
+            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}" target="_self" data-nav-section="{{ link.url | remove: '#' }}">{{ link.title }}</a></li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Toggle light / dark theme">
+        <i class="fas fa-moon theme-icon-moon" aria-hidden="true"></i>
+        <i class="fas fa-sun theme-icon-sun" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </div>

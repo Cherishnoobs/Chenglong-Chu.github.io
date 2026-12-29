@@ -6,6 +6,17 @@ h_index: 9
 i10_index: 8
 total_publications: 12
 
+yearly_citations:
+  - year: 2024
+    count: 7
+    pct: 5
+  - year: 2025
+    count: 69
+    pct: 18
+  - year: 2026
+    count: 507
+    pct: 100
+
 publications:
   ksa_emnlp26:
     ids: "O_merfAAAAAJ:YOwf2qJgpHMC,O_merfAAAAAJ:dhFuZR0502QC"
