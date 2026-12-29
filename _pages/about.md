@@ -124,13 +124,13 @@ redirect_from:
     </li>
     <li class="news-item is-extra">
       <span class="news-dot" aria-hidden="true"></span>
-      <span class="news-date">2025.07</span>
-      <span class="news-text">Joined the <strong>Kuaishou OneRec Team</strong> as an Engineer, working on industrial generative recommendation, long-sequence modeling, and unified multimodal models (<strong>OneRec</strong>, <strong>Keye-VL</strong>, <strong>Kelix</strong>).</span>
+      <span class="news-date">2025.04</span>
+      <span class="news-text">Co-authored paper <a href="https://ieeexplore.ieee.org/abstract/document/10889423/" rel="noopener noreferrer"><strong>RECA</strong></a> for multi-hop VQA was presented at <strong>ICASSP 2025</strong>.</span>
     </li>
     <li class="news-item is-extra">
       <span class="news-dot" aria-hidden="true"></span>
-      <span class="news-date">2025.04</span>
-      <span class="news-text">Co-authored paper <a href="https://ieeexplore.ieee.org/abstract/document/10889423/" rel="noopener noreferrer"><strong>RECA</strong></a> for multi-hop VQA was presented at <strong>ICASSP 2025</strong>.</span>
+      <span class="news-date">2024.12</span>
+      <span class="news-text">Joined the <strong>Kuaishou OneRec Team</strong> as an Engineer, working on industrial generative recommendation, long-sequence modeling, and unified multimodal models (<strong>OneRec</strong>, <strong>Keye-VL</strong>, <strong>Kelix</strong>).</span>
     </li>
     <li class="news-item is-extra">
       <span class="news-dot" aria-hidden="true"></span>
@@ -186,7 +186,7 @@ redirect_from:
         </div>
         <div class="experience-date-group">
           <span class="status-pill-current">Current</span>
-          <span class="date-pill">2025.07 – Present</span>
+          <span class="date-pill">2024.12 – Present</span>
         </div>
       </div>
       <ul>
