@@ -74,7 +74,7 @@ redirect_from:
   </div>
 
   <div class="profile-tags" aria-label="Research interests">
-    <span>LLM4Rec &amp; Generative Recommendation</span>
+    <span>Generative Rec (LLM4Rec)</span>
     <span>Long-Sequence Modeling (KSA)</span>
     <span>Unified LLM / VLM</span>
     <span>OneRec / OneReason</span>
