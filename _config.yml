@@ -6,8 +6,10 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Chenglong Chu's Homepage"
-description              : "Engineer @ Kwai OneRec Team"
+title                    : "Chenglong Chu (储成龙)"
+description              : "Engineer @ Kwai OneRec Team · Generative Recommendation, Long-Sequence Modeling (KSA), and Unified Multimodal Models (Keye-VL / Kelix)"
+url                      : "https://cherishnoobs.github.io"
+baseurl                  : "/Chenglong-Chu.github.io"
 repository               : "Cherishnoobs/Chenglong-Chu.github.io"
 google_scholar_stats_use_cdn : false
 
@@ -21,9 +23,10 @@ baidu_site_verification  :
 
 # Site Author
 author:
-  name             : "Chenglong Chu (储成龙)"
+  name             : "Chenglong Chu"
+  name_cn          : "储成龙"
   avatar           : "images/profile.png"
-  bio              : "Kuaishou · OneRec Team"
+  bio              : "Engineer @ Kwai OneRec Team"
   location         : "Beijing, China"
   employer         :
   pubmed           :
@@ -44,7 +47,7 @@ author:
   impactstory      :
   lastfm           :
   linkedin         :
-  dblp             :
+  dblp             : "https://dblp.org/pid/226/5297"
   orcid            :
   pinterest        :
   soundcloud       :

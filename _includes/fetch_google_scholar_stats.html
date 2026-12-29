@@ -1,24 +1,96 @@
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            var totalCitationEle = document.getElementById('total_cit')
-            if (totalCitationEle) {
-                totalCitationEle.innerHTML = totalCitation;
-            }
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                if (data['publications'] && data['publications'][paperId]) {
-                    var numCitations = data['publications'][paperId]['num_citations']
-                    element.innerHTML = '| Citations: ' + numCitations;
-                }
-            });
+  (function () {
+    // 1. Publication category filter
+    function initPubFilters() {
+      var buttons = document.querySelectorAll('.pub-filter-btn');
+      var items = document.querySelectorAll('.publication-item');
+      if (!buttons.length || !items.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          items.forEach(function (item) {
+            var cats = (item.getAttribute('data-category') || '').split(/\s+/);
+            var visible = filter === 'all' || cats.indexOf(filter) !== -1;
+            item.style.display = visible ? '' : 'none';
+          });
         });
-    })
+      });
+    }
+
+    // 2. Progressive live-update from google-scholar-stats branch (never overrides snapshot with blank/older data)
+    function upgradeScholarStats() {
+      {% if site.google_scholar_stats_use_cdn %}
+      var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@';
+      {% else %}
+      var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/';
+      {% endif %}
+
+      if (typeof fetch !== 'function') return;
+      fetch(gsDataBaseUrl + 'google-scholar-stats/gs_data.json')
+        .then(function (resp) {
+          if (!resp.ok) throw new Error('status ' + resp.status);
+          return resp.json();
+        })
+        .then(function (data) {
+          if (!data || typeof data !== 'object') return;
+
+          function updateMetric(elId, val) {
+            var el = document.getElementById(elId);
+            var num = Number(val);
+            if (!el || !isFinite(num) || num <= 0) return;
+            var current = Number(el.textContent.replace(/[^0-9]/g, ''));
+            if (!isFinite(current) || num >= current) {
+              el.textContent = String(num);
+            }
+          }
+
+          updateMetric('total_cit', data.citedby);
+          updateMetric('h_index', data.hindex);
+          updateMetric('i10_index', data.i10index);
+
+          if (data.publications) {
+            var nodes = document.querySelectorAll('.show_paper_citations[data-paper-ids]');
+            nodes.forEach(function (node) {
+              var ids = (node.getAttribute('data-paper-ids') || '').split(',');
+              var sum = 0;
+              var matched = false;
+              ids.forEach(function (id) {
+                var key = id.trim();
+                if (key && data.publications[key] && typeof data.publications[key].num_citations === 'number') {
+                  sum += data.publications[key].num_citations;
+                  matched = true;
+                }
+              });
+              if (matched && sum > 0) {
+                var current = Number(node.getAttribute('data-citations') || '0');
+                if (sum >= current) {
+                  node.setAttribute('data-citations', String(sum));
+                  node.textContent = sum + (sum === 1 ? ' citation' : ' citations');
+                  node.classList.remove('is-hidden');
+                }
+              }
+            });
+          }
+        })
+        .catch(function () {
+          // Keep verified snapshot rendered from _data/scholar.yml
+        });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        initPubFilters();
+        upgradeScholarStats();
+      });
+    } else {
+      initPubFilters();
+      upgradeScholarStats();
+    }
+  })();
 </script>

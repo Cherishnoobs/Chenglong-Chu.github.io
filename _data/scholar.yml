@@ -1,0 +1,45 @@
+# Verified Google Scholar snapshot (synced from https://scholar.google.com/citations?user=O_merfAAAAAJ&hl=en)
+updated: "2026-12"
+profile_url: "https://scholar.google.com/citations?user=O_merfAAAAAJ&hl=en"
+citedby: 584
+h_index: 9
+i10_index: 8
+total_publications: 12
+
+publications:
+  ksa_emnlp26:
+    ids: "O_merfAAAAAJ:YOwf2qJgpHMC,O_merfAAAAAJ:dhFuZR0502QC"
+    citations: 9
+  ksa_v2:
+    ids: "O_merfAAAAAJ:QIV2ME_5wuYC"
+    citations: 0
+  llmrec_challenge26:
+    ids: "O_merfAAAAAJ:9ZlFYXVOiuMC"
+    citations: 2
+  hgach_mmsj26:
+    ids: "O_merfAAAAAJ:mVmsd5A6BfQC"
+    citations: 1
+  onereason:
+    ids: "O_merfAAAAAJ:kNdYIx-mwKoC"
+    citations: 34
+  kelix:
+    ids: "O_merfAAAAAJ:qxL8FJ1GzNcC"
+    citations: 2
+  openonerec:
+    ids: "O_merfAAAAAJ:ULOm3_A8WrAC"
+    citations: 65
+  keye_vl_1_5:
+    ids: "O_merfAAAAAJ:Zph67rFs4hoC"
+    citations: 75
+  onerec_v2:
+    ids: "O_merfAAAAAJ:9yKSN-GCB0IC"
+    citations: 254
+  keye_vl:
+    ids: "O_merfAAAAAJ:_kc_bZDykSQC"
+    citations: 71
+  reca_icassp25:
+    ids: "O_merfAAAAAJ:4DMP91E08xMC"
+    citations: 2
+  hghash_mm23:
+    ids: "O_merfAAAAAJ:Wp0gIr-vW9MC"
+    citations: 32

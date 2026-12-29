@@ -1,4 +1,4 @@
-# main links links
+# Main navigation links
 main:
   - title: "About Me"
     url: "#about-me"
@@ -9,11 +9,11 @@ main:
   - title: "Education"
     url: "#education"
 
-  - title: "Work Experiences"
+  - title: "Experience"
     url: "#work-experiences"
 
   - title: "Publications"
     url: "#publications"
 
-  - title: "Honors and Awards"
-    url: "#honors-and-awards"
+  - title: "Contact"
+    url: "#contact"
