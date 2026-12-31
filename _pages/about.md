@@ -228,8 +228,8 @@ redirect_from:
 <div class="pub-toolbar">
   <div class="pub-filters" role="group" aria-label="Filter publications">
     <button type="button" class="pub-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="filter-count">12</span></button>
+    <button type="button" class="pub-filter-btn" data-filter="tech-report" aria-pressed="false">Technical Reports <span class="filter-count">9</span></button>
     <button type="button" class="pub-filter-btn" data-filter="peer-reviewed" aria-pressed="false">Conference &amp; Journal <span class="filter-count">4</span></button>
-    <button type="button" class="pub-filter-btn" data-filter="tech-report" aria-pressed="false">Technical Reports <span class="filter-count">8</span></button>
     <button type="button" class="pub-filter-btn" data-filter="first-author" aria-pressed="false">First Author <span class="filter-count">1</span></button>
   </div>
   <div class="pub-scholar-note">
@@ -238,34 +238,11 @@ redirect_from:
 </div>
 
 <div class="publication-list">
-  {% assign p = gs.publications.ksa_emnlp26 %}
-  <div class="publication-item featured" data-category="peer-reviewed first-author">
-    <div class="pub-header">
-      <div class="pub-badges">
-        <span class="pub-badge venue-conf">EMNLP 2026 Findings</span>
-        <span class="pub-role-badge"><i class="fas fa-star" aria-hidden="true"></i> First Author</span>
-      </div>
-      <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
-    </div>
-    <div class="pub-title">
-      <a href="https://aclanthology.org/2026.findings-emnlp.1953/" rel="noopener noreferrer">Kwai Summary Attention</a>
-    </div>
-    <p class="pub-authors"><strong>Chenglong Chu</strong>, Hao Peng, Hui Wang, Jiangxia Cao, Lu Ren, Zhiyuan Liang, Ziqi Wang, Hongtao Cheng, Yi Su, Xinchen Luo, Jian Liang, Ruiming Tang, Guorui Zhou, Han Li</p>
-    <p class="pub-venue-detail">Findings of the Association for Computational Linguistics: EMNLP 2026, pp. 41635–41655 · arXiv:2604.24432</p>
-    <p class="pub-summary">Periodic learnable summary tokens with chunk-level attention for O(n/k) long-sequence compression; orthogonal to GQA and MLA with up to <strong>8× KV-cache compression</strong>, while Hybrid-KSA outperforms Hybrid-GDN by <strong>+5.48%</strong> on RULER-128K.</p>
-    <div class="pub-links">
-      <a href="https://aclanthology.org/2026.findings-emnlp.1953/" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> ACL Anthology</a>
-      <a href="https://arxiv.org/abs/2604.24432" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
-      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-      <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
-    </div>
-  </div>
-
   {% assign p = gs.publications.ksa_v2 %}
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2026.10</span>
+        <span class="pub-badge venue-tech">arXiv 2026.10</span>
       </div>
       <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -275,7 +252,34 @@ redirect_from:
     <p class="pub-authors">OneRec Team, <strong>Chenglong Chu</strong>, Guohong Mu, Guowang Zhang, Hao Peng, Hui Wang, et al.</p>
     <p class="pub-summary">Introduces <strong>Compressed KSA (C-KSA)</strong> and <strong>Sparse KSA (S-KSA)</strong>, using summary tokens as both compressed KV memory and block-level sparse indexers; reduces resident KV cache by <strong>40.4%</strong> at 128K context with <strong>1.51× prefill</strong> and <strong>1.27× decode</strong> throughput gains.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2610.18654" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2610.18654" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report (arXiv)</a>
+      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
+    </div>
+  </div>
+
+  {% assign p = gs.publications.ksa_v1 %}
+  <div class="publication-item featured" data-category="tech-report peer-reviewed first-author">
+    <div class="pub-header">
+      <div class="pub-badges">
+        <span class="pub-badge venue-tech">arXiv 2026.04</span>
+        <span class="pub-role-badge"><i class="fas fa-star" aria-hidden="true"></i> First Author</span>
+      </div>
+      <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
+    </div>
+    <div class="pub-title">
+      <a href="https://arxiv.org/abs/2604.24432" rel="noopener noreferrer">Kwai Summary Attention Technical Report (KSA)</a>
+    </div>
+    <p class="pub-authors"><strong>Chenglong Chu</strong>, Hao Peng, Hui Wang, Jiangxia Cao, Lu Ren, Zhiyuan Liang, Ziqi Wang, Hongtao Cheng, Yi Su, Xinchen Luo, Jian Liang, Ruiming Tang, Guorui Zhou, Han Li</p>
+    <div class="pub-accepted-banner">
+      <i class="fas fa-award" aria-hidden="true"></i>
+      <span>Accepted to <strong>Findings of EMNLP 2026</strong> (pp. 41635–41655)</span>
+      <a href="https://aclanthology.org/2026.findings-emnlp.1953/" rel="noopener noreferrer">ACL Anthology ↗</a>
+    </div>
+    <p class="pub-summary">Periodic learnable summary tokens with chunk-level attention for O(n/k) long-sequence compression; orthogonal to GQA and MLA with up to <strong>8× KV-cache compression</strong>, while Hybrid-KSA outperforms Hybrid-GDN by <strong>+5.48%</strong> on RULER-128K.</p>
+    <div class="pub-links">
+      <a href="https://arxiv.org/abs/2604.24432" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report (arXiv)</a>
+      <a href="https://aclanthology.org/2026.findings-emnlp.1953/" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> EMNLP '26 Paper</a>
       <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
       <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
     </div>

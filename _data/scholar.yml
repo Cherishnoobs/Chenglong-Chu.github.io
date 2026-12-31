@@ -18,12 +18,12 @@ yearly_citations:
     pct: 100
 
 publications:
-  ksa_emnlp26:
-    ids: "O_merfAAAAAJ:YOwf2qJgpHMC,O_merfAAAAAJ:dhFuZR0502QC"
-    citations: 9
   ksa_v2:
     ids: "O_merfAAAAAJ:QIV2ME_5wuYC"
     citations: 0
+  ksa_v1:
+    ids: "O_merfAAAAAJ:YOwf2qJgpHMC,O_merfAAAAAJ:dhFuZR0502QC"
+    citations: 9
   llmrec_challenge26:
     ids: "O_merfAAAAAJ:9ZlFYXVOiuMC"
     citations: 2
