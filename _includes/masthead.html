@@ -1,14 +1,38 @@
+{% assign is_home = false %}
+{% if page.url == "/" or page.url == "/index.html" %}
+  {% assign is_home = true %}
+{% endif %}
+{% assign is_blog = false %}
+{% if page.url contains "/blog" or page.layout == "post" %}
+  {% assign is_blog = true %}
+{% endif %}
+
 <header class="masthead">
   <div class="masthead__inner-wrap">
     <div class="top-nav-bar">
-      <a href="#about-me" target="_self" class="site-brand">
+      <a href="{% if is_home %}#about-me{% else %}{{ site.baseurl }}/{% endif %}" target="_self" class="site-brand">
         <span class="site-brand-dot" aria-hidden="true"></span>
         <span>{{ site.title }}</span>
       </a>
 
       <nav class="top-nav-links" aria-label="Primary navigation">
         {% for link in site.data.navigation.main %}
-          <a href="{{ domain }}{{ link.url }}" target="_self" data-nav-section="{{ link.url | remove: '#' }}">{{ link.title }}</a>
+          {% assign is_anchor = false %}
+          {% assign first_char = link.url | slice: 0, 1 %}
+          {% if first_char == "#" %}
+            {% assign is_anchor = true %}
+          {% endif %}
+          {% if is_anchor %}
+            {% if is_home %}
+              {% assign nav_href = link.url %}
+            {% else %}
+              {% assign nav_href = site.baseurl | append: "/" | append: link.url %}
+            {% endif %}
+            <a href="{{ nav_href }}" target="_self"{% if is_home %} data-nav-section="{{ link.url | remove: '#' }}"{% endif %}>{{ link.title }}</a>
+          {% else %}
+            {% assign nav_href = site.baseurl | append: link.url %}
+            <a href="{{ nav_href }}" target="_self"{% if is_blog and link.url contains '/blog' %} class="is-active"{% endif %}>{{ link.title }}</a>
+          {% endif %}
         {% endfor %}
       </nav>
 
@@ -26,7 +50,18 @@
 
     <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
       {% for link in site.data.navigation.main %}
-        <a href="{{ domain }}{{ link.url }}" target="_self" data-nav-section="{{ link.url | remove: '#' }}">{{ link.title }}</a>
+        {% assign first_char = link.url | slice: 0, 1 %}
+        {% if first_char == "#" %}
+          {% if is_home %}
+            {% assign nav_href = link.url %}
+          {% else %}
+            {% assign nav_href = site.baseurl | append: "/" | append: link.url %}
+          {% endif %}
+          <a href="{{ nav_href }}" target="_self"{% if is_home %} data-nav-section="{{ link.url | remove: '#' }}"{% endif %}>{{ link.title }}</a>
+        {% else %}
+          {% assign nav_href = site.baseurl | append: link.url %}
+          <a href="{{ nav_href }}" target="_self"{% if is_blog and link.url contains '/blog' %} class="is-active"{% endif %}>{{ link.title }}</a>
+        {% endif %}
       {% endfor %}
     </nav>
   </div>

@@ -1,5 +1,40 @@
 <script>
   (function () {
+    var BIBTEX = {
+      ksa_v2: "@article{onerec2026ksav2,\n  title={Kwai Summary Attention V2 Technical Report},\n  author={OneRec Team and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2610.18654},\n  year={2026}\n}",
+      ksa_v1: "@inproceedings{chu2026ksa,\n  title={Kwai Summary Attention},\n  author={Chu, Chenglong and Peng, Hao and Wang, Hui and Cao, Jiangxia and Ren, Lu and Liang, Zhiyuan and Wang, Ziqi and Cheng, Hongtao and Su, Yi and Luo, Xinchen and Liang, Jian and Tang, Ruiming and Zhou, Guorui and Li, Han},\n  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2026},\n  pages={41635--41655},\n  year={2026}\n}",
+      llmrec_challenge26: "@article{cao2026llmrec,\n  title={KUAISHOU Explorer LLM-Rec Challenge 2026: Reasoning Generative Recommendation},\n  author={Cao, Jiangxia and Peng, Hao and Xu, Wenlong and others},\n  journal={arXiv preprint arXiv:2609.39828},\n  year={2026}\n}",
+      onereason: "@article{onerec2026onereason,\n  title={OneReason Technical Report},\n  author={OneRec Team and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2606.06260},\n  year={2026}\n}",
+      kelix: "@article{kuaishou2026kelix,\n  title={Kelix Technical Report: Closing the Understanding Gap of Discrete Tokens in Unified Multimodal Models},\n  author={Kuaishou Technology and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2602.09843},\n  year={2026}\n}",
+      openonerec: "@article{onerec2025openonerec,\n  title={OpenOneRec Technical Report: An Open Foundation Model and Benchmark to Accelerate Generative Recommendation},\n  author={OneRec Team and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2512.24762},\n  year={2025}\n}",
+      keye_vl_1_5: "@article{keye2025keyevl15,\n  title={Kwai Keye-VL 1.5 Technical Report},\n  author={Keye Team and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2509.01563},\n  year={2025}\n}",
+      onerec_v2: "@article{onerec2025onerecv2,\n  title={OneRec-V2 Technical Report},\n  author={OneRec Team and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2508.20900},\n  year={2025}\n}",
+      keye_vl: "@article{keye2025keyevl,\n  title={Kwai Keye-VL Technical Report},\n  author={Keye Team and Chu, Chenglong and others},\n  journal={arXiv preprint arXiv:2507.01949},\n  year={2025}\n}",
+      hghash_mm23: "@inproceedings{zhong2023hypergraph,\n  title={Hypergraph-Enhanced Hashing for Unsupervised Cross-Modal Retrieval via Robust Similarity Guidance},\n  author={Zhong, Fangming and Chu, Chenglong and Zhu, Zijie and Chen, Zhikui},\n  booktitle={Proceedings of the 31st ACM International Conference on Multimedia (ACM MM)},\n  pages={3517--3527},\n  year={2023},\n  doi={10.1145/3581783.3612116}\n}"
+    };
+
+    function copyText(text, onDone) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onDone).catch(function () {
+          fallbackCopy(text, onDone);
+        });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      onDone();
+    }
+
     // 1. Light / Dark theme toggle
     function initThemeToggle() {
       var btn = document.getElementById('theme-toggle');
@@ -20,9 +55,7 @@
         var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
         syncThemeMeta(next);
-        try {
-          localStorage.setItem('theme', next);
-        } catch (e) {}
+        try { localStorage.setItem('theme', next); } catch (e) {}
       });
     }
 
@@ -55,7 +88,7 @@
       });
     }
 
-    // 2. Scrollspy active nav link highlight
+    // 2. Scrollspy active nav link highlight (homepage only)
     function initScrollSpy() {
       var navLinks = Array.prototype.slice.call(document.querySelectorAll('[data-nav-section]'));
       if (!navLinks.length) return;
@@ -88,7 +121,7 @@
       updateActive();
     }
 
-    // 3. News expand / collapse older updates
+    // 3. News expand / collapse
     function initNewsToggle() {
       var toggle = document.getElementById('news-toggle');
       var extras = document.querySelectorAll('.news-item.is-extra');
@@ -130,7 +163,210 @@
       });
     }
 
-    // 5. Progressive live-update from google-scholar-stats branch
+    // 5. One-click collapsible BibTeX & copy
+    function initBibTeX() {
+      var buttons = document.querySelectorAll('.pub-bibtex-btn[data-bibtex-key]');
+      if (!buttons.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-bibtex-key');
+          var entry = BIBTEX[key];
+          if (!entry) return;
+          var card = btn.closest('.publication-item');
+          if (!card) return;
+          var box = card.querySelector('.pub-bibtex-box');
+
+          if (box) {
+            var willOpen = box.hidden;
+            box.hidden = !willOpen;
+            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            btn.classList.toggle('is-active', willOpen);
+            return;
+          }
+
+          box = document.createElement('div');
+          box.className = 'pub-bibtex-box';
+          var head = document.createElement('div');
+          head.className = 'pub-bibtex-head';
+          var label = document.createElement('span');
+          label.textContent = 'BibTeX';
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'pub-bibtex-copy';
+          copyBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy';
+          copyBtn.addEventListener('click', function () {
+            copyText(entry, function () {
+              copyBtn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied';
+              copyBtn.classList.add('is-copied');
+              setTimeout(function () {
+                copyBtn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy';
+                copyBtn.classList.remove('is-copied');
+              }, 1800);
+            });
+          });
+          head.appendChild(label);
+          head.appendChild(copyBtn);
+
+          var pre = document.createElement('pre');
+          pre.textContent = entry;
+          box.appendChild(head);
+          box.appendChild(pre);
+          card.appendChild(box);
+          btn.setAttribute('aria-expanded', 'true');
+          btn.classList.add('is-active');
+        });
+      });
+    }
+
+    // 6. Live GitHub repo stars badges (cached in sessionStorage for 30 min)
+    function initGitHubStars() {
+      var links = Array.prototype.slice.call(document.querySelectorAll('a[data-gh-repo]'));
+      if (!links.length || typeof fetch !== 'function') return;
+
+      var byRepo = {};
+      links.forEach(function (a) {
+        var repo = a.getAttribute('data-gh-repo');
+        if (!repo) return;
+        if (!byRepo[repo]) byRepo[repo] = [];
+        byRepo[repo].push(a);
+      });
+
+      function formatStars(n) {
+        if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(n);
+      }
+
+      function attach(repo, count) {
+        if (typeof count !== 'number' || count <= 0) return;
+        var text = formatStars(count);
+        (byRepo[repo] || []).forEach(function (a) {
+          if (a.querySelector('.gh-star-badge')) return;
+          var badge = document.createElement('span');
+          badge.className = 'gh-star-badge';
+          badge.innerHTML = '<i class="fas fa-star" aria-hidden="true"></i> ' + text;
+          a.appendChild(badge);
+        });
+      }
+
+      Object.keys(byRepo).forEach(function (repo) {
+        var cacheKey = 'gh_stars:' + repo;
+        try {
+          var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
+          if (cached && (Date.now() - cached.ts) < 1800000) {
+            attach(repo, cached.stars);
+            return;
+          }
+        } catch (e) {}
+
+        fetch('https://api.github.com/repos/' + repo)
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (data) {
+            if (data && typeof data.stargazers_count === 'number') {
+              attach(repo, data.stargazers_count);
+              try {
+                sessionStorage.setItem(cacheKey, JSON.stringify({ stars: data.stargazers_count, ts: Date.now() }));
+              } catch (e) {}
+            }
+          })
+          .catch(function () {});
+      });
+    }
+
+    // 7. Blog tag filter (/blog/)
+    function initBlogTagFilters() {
+      var buttons = document.querySelectorAll('.blog-tag-btn[data-blog-tag]');
+      var cards = document.querySelectorAll('.blog-post-card[data-post-tags]');
+      if (!buttons.length || !cards.length) return;
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tag = btn.getAttribute('data-blog-tag');
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var tags = (card.getAttribute('data-post-tags') || '').split(/\s+/);
+            var show = tag === 'all' || tags.indexOf(tag) !== -1;
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    }
+
+    // 8. Blog article sticky TOC + Code copy button
+    function initPostEnhancements() {
+      var body = document.getElementById('post-body');
+      if (!body) return;
+
+      // Code block copy buttons
+      body.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.parentElement && pre.parentElement.classList.contains('code-wrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'code-wrap';
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy';
+        btn.addEventListener('click', function () {
+          copyText(pre.innerText || pre.textContent || '', function () {
+            btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied';
+            btn.classList.add('is-copied');
+            setTimeout(function () {
+              btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy';
+              btn.classList.remove('is-copied');
+            }, 1800);
+          });
+        });
+        wrap.appendChild(btn);
+      });
+
+      // Sticky Table of Contents
+      var tocAside = document.getElementById('post-toc-aside');
+      var tocNav = document.getElementById('post-toc-nav');
+      if (!tocAside || !tocNav) return;
+
+      var headings = Array.prototype.slice.call(body.querySelectorAll('h2, h3'));
+      if (headings.length < 2) return;
+
+      var tocLinks = [];
+      headings.forEach(function (h, idx) {
+        if (!h.id) {
+          h.id = 'sec-' + idx;
+        }
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.target = '_self';
+        a.textContent = h.textContent;
+        a.className = h.tagName === 'H3' ? 'toc-link is-sub' : 'toc-link';
+        tocNav.appendChild(a);
+        tocLinks.push({ id: h.id, el: h, link: a });
+      });
+
+      tocAside.hidden = false;
+
+      function updateToc() {
+        var pos = window.scrollY + 110;
+        var activeId = tocLinks[0].id;
+        for (var i = 0; i < tocLinks.length; i++) {
+          var top = tocLinks[i].el.getBoundingClientRect().top + window.scrollY;
+          if (pos >= top) activeId = tocLinks[i].id;
+        }
+        tocLinks.forEach(function (item) {
+          item.link.classList.toggle('is-active', item.id === activeId);
+        });
+      }
+
+      window.addEventListener('scroll', updateToc, { passive: true });
+      updateToc();
+    }
+
+    // 9. Progressive live-update from google-scholar-stats branch
     function upgradeScholarStats() {
       {% if site.google_scholar_stats_use_cdn %}
       var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@';
@@ -185,9 +421,7 @@
             });
           }
         })
-        .catch(function () {
-          // Keep verified snapshot rendered from _data/scholar.yml
-        });
+        .catch(function () {});
     }
 
     function boot() {
@@ -196,6 +430,10 @@
       initScrollSpy();
       initNewsToggle();
       initPubFilters();
+      initBibTeX();
+      initGitHubStars();
+      initBlogTagFilters();
+      initPostEnhancements();
       upgradeScholarStats();
     }
 

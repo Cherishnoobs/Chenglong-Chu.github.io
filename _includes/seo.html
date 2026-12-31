@@ -10,7 +10,19 @@
   {% assign canonical_url = seo_url | append: clean_page_url %}
 {% endif %}
 
-<title>{{ site.title }}</title>
+{% if page.title and page.title != "" %}
+  {% assign doc_title = page.title | append: " · " | append: site.title %}
+  {% assign og_title_val = doc_title %}
+{% else %}
+  {% assign doc_title = site.title %}
+  {% if site.author.name %}
+    {% assign og_title_val = site.title | append: " · " | append: site.author.name %}
+  {% else %}
+    {% assign og_title_val = site.title %}
+  {% endif %}
+{% endif %}
+
+<title>{{ doc_title }}</title>
 
 {% assign seo_description = page.description | default: page.excerpt | default: site.description %}
 {% if seo_description == "" or seo_description == nil %}
@@ -21,10 +33,10 @@
   <meta name="description" content="{{ seo_description }}">
 {% endif %}
 
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="en">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ site.title }}{% if site.author.name %} · {{ site.author.name }}{% endif %}">
+<meta property="og:title" content="{{ og_title_val }}">
 
 {% if canonical_url %}
   <link rel="canonical" href="{{ canonical_url }}">

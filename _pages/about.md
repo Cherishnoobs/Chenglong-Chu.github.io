@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: ""
-excerpt: "Engineer @ Kwai OneRec Team · Generative Recommendation, Long-Sequence Modeling (KSA), and Unified Multimodal Models (Keye-VL / Kelix)"
+excerpt: "Chenglong Chu (储成龙) · Engineer @ Kwai OneRec Team · Generative Recommendation, Long-Sequence Modeling (KSA), and Unified Multimodal Models (Keye-VL / Kelix)"
 author_profile: true
 redirect_from:
   - /about/
@@ -18,7 +18,10 @@ redirect_from:
       <span class="hero-status-dot" aria-hidden="true"></span>
       Kuaishou · OneRec Team · Beijing
     </span>
-    <a class="hero-jump" href="#publications" target="_self">Publications <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+    <div class="hero-quick-links">
+      <a class="hero-jump" href="#publications" target="_self">Publications <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+      <a class="hero-jump is-secondary" href="{{ site.baseurl }}/blog/" target="_self">Blog <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
   </div>
 
   <p class="hero-lead">
@@ -52,7 +55,7 @@ redirect_from:
       </a>
       <a class="scholar-metric-card" href="#publications" target="_self">
         <span class="scholar-metric-value">{{ gs.total_publications }}</span>
-        <span class="scholar-metric-label">Publications</span>
+        <span class="scholar-metric-label">Selected Works</span>
       </a>
     </div>
 
@@ -142,7 +145,7 @@ redirect_from:
 
 <div class="timeline-card">
   <div class="timeline-logo">
-    <img src="images/logos/dlut.png" alt="Dalian University of Technology">
+    <img src="{{ site.baseurl }}/images/logos/dlut.png" alt="Dalian University of Technology">
   </div>
   <div class="timeline-body">
     <div class="card-header-row">
@@ -166,7 +169,7 @@ redirect_from:
 <div class="experience-grid">
   <div class="experience-card highlight">
     <div class="company-logo">
-      <img src="images/logos/kuaishou.svg" alt="Kuaishou">
+      <img src="{{ site.baseurl }}/images/logos/kuaishou.svg" alt="Kuaishou">
     </div>
     <div class="experience-content">
       <div class="experience-header">
@@ -190,7 +193,7 @@ redirect_from:
 
   <div class="experience-card">
     <div class="company-logo">
-      <img src="images/logos/meituan.jpg" alt="Meituan">
+      <img src="{{ site.baseurl }}/images/logos/meituan.jpg" alt="Meituan">
     </div>
     <div class="experience-content">
       <div class="experience-header">
@@ -242,9 +245,10 @@ redirect_from:
     <p class="pub-authors">OneRec Team, <strong>Chenglong Chu</strong>, Guohong Mu, Guowang Zhang, Hao Peng, Hui Wang, et al.</p>
     <p class="pub-summary">Introduces <strong>Compressed KSA (C-KSA)</strong> and <strong>Sparse KSA (S-KSA)</strong>, using summary tokens as both compressed KV memory and block-level sparse indexers; reduces resident KV cache by <strong>40.4%</strong> at 128K context with <strong>1.51× prefill</strong> and <strong>1.27× decode</strong> throughput gains.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2610.18654" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report (arXiv)</a>
-      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://arxiv.org/abs/2610.18654" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
+      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/KSA"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
       <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="ksa_v2" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -268,10 +272,10 @@ redirect_from:
     </div>
     <p class="pub-summary">Periodic learnable summary tokens with chunk-level attention for O(n/k) long-sequence compression; orthogonal to GQA and MLA with up to <strong>8× KV-cache compression</strong>, while Hybrid-KSA outperforms Hybrid-GDN by <strong>+5.48%</strong> on RULER-128K.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2604.24432" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report (arXiv)</a>
-      <a href="https://aclanthology.org/2026.findings-emnlp.1953/" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> EMNLP '26 Paper</a>
-      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://arxiv.org/abs/2604.24432" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
+      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/KSA"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
       <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="ksa_v1" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -279,7 +283,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2026.09</span>
+        <span class="pub-badge venue-tech">arXiv 2026.09</span>
       </div>
       <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -289,9 +293,10 @@ redirect_from:
     <p class="pub-authors">Jiangxia Cao, Hao Peng, Wenlong Xu, ..., <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">Overview, datasets, and winning solutions for the Kuaishou Explorer LLM-Rec Challenge (co-organized with the SIGIR 2026 community), advancing reasoning-enhanced generative recommendation built upon OneRec, OpenOneRec, and OneReason.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2609.39828" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2609.39828" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://huggingface.co/OpenOneRec" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models &amp; Data</a>
-      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/OpenOneRec"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="llmrec_challenge26" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -299,7 +304,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2026.06</span>
+        <span class="pub-badge venue-tech">arXiv 2026.06</span>
       </div>
       <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -309,8 +314,9 @@ redirect_from:
     <p class="pub-authors">OneRec Team, <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">Reasoning foundation models for generative recommendation, connecting LLMs with itemic-token-based recommender systems through perception pre-training, cognition-enhanced CoT SFT, and specialize-then-unify RL.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2606.06260" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2606.06260" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://huggingface.co/OpenOneRec/OneReason-0.8B-pretrain-competition" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Model</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="onereason" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -318,7 +324,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2026.02</span>
+        <span class="pub-badge venue-tech">arXiv 2026.02</span>
       </div>
       <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -328,7 +334,8 @@ redirect_from:
     <p class="pub-authors">Kuaishou Technology, <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">Product-quantization-based discrete vision tokenization for unified understanding &amp; generation. Fully discrete autoregressive design achieving <strong>OCRBench 86.7</strong> (surpassing prior discrete baselines by 23%).</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2602.09843" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2602.09843" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="kelix" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -336,7 +343,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2025.12</span>
+        <span class="pub-badge venue-tech">arXiv 2025.12</span>
       </div>
       <span class="pub-citation-pill is-high-impact show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -346,9 +353,10 @@ redirect_from:
     <p class="pub-authors">OneRec Team, <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">Open foundation models (1.7B / 8B) and <strong>RecIF-Bench</strong> (8 tasks) for generative recommendation, delivering a <strong>+26.8%</strong> Recall@10 improvement on the Amazon benchmark.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2512.24762" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2512.24762" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://huggingface.co/OpenOneRec" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
-      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/OpenOneRec"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="openonerec" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -356,7 +364,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2025.09</span>
+        <span class="pub-badge venue-tech">arXiv 2025.09</span>
       </div>
       <span class="pub-citation-pill is-high-impact show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -366,9 +374,10 @@ redirect_from:
     <p class="pub-authors">Keye Team, <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">Slow-Fast video encoding with 4-stage progressive pre-training and context extension from 8K to 128K for long-form video understanding.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2509.01563" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2509.01563" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://kwai-keye.github.io/" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
-      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer" data-gh-repo="Kwai-Keye/Keye"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="keye_vl_1_5" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -376,7 +385,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2025.08</span>
+        <span class="pub-badge venue-tech">arXiv 2025.08</span>
       </div>
       <span class="pub-citation-pill is-high-impact show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -386,7 +395,8 @@ redirect_from:
     <p class="pub-authors">OneRec Team, <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">Lazy Decoder-Only architecture (94% fewer FLOPs, scaling to <strong>8B</strong>) plus preference alignment with real-world user interactions. Deployed on Kuaishou / Kuaishou Lite with App Stay Time gains of <strong>+0.467% / +0.741%</strong>.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2508.20900" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2508.20900" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="onerec_v2" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -394,7 +404,7 @@ redirect_from:
   <div class="publication-item" data-category="tech-report">
     <div class="pub-header">
       <div class="pub-badges">
-        <span class="pub-badge">arXiv 2025.07</span>
+        <span class="pub-badge venue-tech">arXiv 2025.07</span>
       </div>
       <span class="pub-citation-pill is-high-impact show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
     </div>
@@ -404,9 +414,10 @@ redirect_from:
     <p class="pub-authors">Keye Team, <strong>Chenglong Chu</strong>, et al.</p>
     <p class="pub-summary">8B multimodal foundation model of the Keye-VL series, engineered for short-video and general vision-language understanding.</p>
     <div class="pub-links">
-      <a href="https://arxiv.org/abs/2507.01949" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
+      <a href="https://arxiv.org/abs/2507.01949" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://kwai-keye.github.io/" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
-      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer" data-gh-repo="Kwai-Keye/Keye"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="keye_vl" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 
@@ -426,9 +437,34 @@ redirect_from:
     <p class="pub-summary">Proposes a deep hashing framework with hypergraph-enhanced representation learning and robust similarity guidance to capture high-order semantic structure for unsupervised image-text retrieval.</p>
     <div class="pub-links">
       <a href="https://dl.acm.org/doi/abs/10.1145/3581783.3612116" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> ACM DL</a>
+      <button type="button" class="pub-bibtex-btn" data-bibtex-key="hghash_mm23" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
 </div>
+
+{% if site.posts.size > 0 %}
+<span class="anchor" id="blog-preview"></span>
+<h2 class="section-heading">
+  <span class="section-icon icon-blog" aria-hidden="true"><i class="fas fa-feather-alt"></i></span>
+  <span class="section-title">Latest Notes</span>
+  <a class="section-more-link" href="{{ site.baseurl }}/blog/" target="_self">All posts <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+</h2>
+
+<div class="recent-posts-card">
+  {% for post in site.posts limit:3 %}
+    <a class="recent-post-row" href="{{ site.baseurl }}{{ post.url }}" target="_self">
+      <span class="recent-post-date">{{ post.date | date: "%Y.%m.%d" }}</span>
+      <span class="recent-post-main">
+        <span class="recent-post-title">{{ post.title }}</span>
+        {% if post.subtitle %}
+          <span class="recent-post-sub">{{ post.subtitle }}</span>
+        {% endif %}
+      </span>
+      <span class="recent-post-arrow" aria-hidden="true">→</span>
+    </a>
+  {% endfor %}
+</div>
+{% endif %}
 
 <span class="anchor" id="contact"></span>
 <h2 class="section-heading">

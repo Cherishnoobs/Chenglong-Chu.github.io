@@ -1,0 +1,105 @@
+---
+layout: compress
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body class="layout-post">
+
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+
+    <div class="post-shell" role="main">
+      <article class="post-article" itemscope itemtype="http://schema.org/BlogPosting">
+        <div class="post-back-row">
+          <a class="post-back-link" href="{{ site.baseurl }}/blog/" target="_self">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> All Posts
+          </a>
+        </div>
+
+        <header class="post-header">
+          <div class="post-meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+              <i class="fas fa-calendar-alt" aria-hidden="true"></i> {{ page.date | date: "%Y.%m.%d" }}
+            </time>
+            {% assign plain_chars = content | strip_html | strip_newlines | size %}
+            {% assign read_mins = plain_chars | divided_by: 900 | plus: 1 %}
+            <span class="post-meta-sep">·</span>
+            <span><i class="fas fa-clock" aria-hidden="true"></i> {{ read_mins }} min read</span>
+            {% if page.lang %}
+              <span class="post-meta-sep">·</span>
+              <span>{{ page.lang }}</span>
+            {% endif %}
+          </div>
+
+          <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+
+          {% if page.subtitle %}
+            <p class="post-subtitle">{{ page.subtitle }}</p>
+          {% endif %}
+
+          {% if page.tags and page.tags.size > 0 %}
+            <div class="post-tags">
+              {% for tag in page.tags %}
+                <span class="post-tag">#{{ tag }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </header>
+
+        <div class="post-body" id="post-body" itemprop="articleBody">
+          {{ content }}
+        </div>
+
+        <footer class="post-footer">
+          <div class="post-author-card">
+            <img src="{{ site.baseurl }}/{{ site.author.avatar }}?v={{ site.time | date: '%s' }}" alt="{{ site.author.name }}" class="post-author-avatar">
+            <div class="post-author-info">
+              <div class="post-author-name">{{ site.author.name }} ({{ site.author.name_cn }})</div>
+              <div class="post-author-bio">{{ site.author.bio }} · Generative Rec, Long-Sequence Modeling &amp; Multimodal LLMs</div>
+            </div>
+            <div class="post-author-links">
+              <a href="{{ site.baseurl }}/" target="_self">Homepage</a>
+              <a href="{{ site.author.googlescholar }}" rel="noopener noreferrer">Scholar</a>
+              <a href="https://github.com/{{ site.author.github }}" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          {% if page.previous or page.next %}
+            <nav class="post-pager" aria-label="Post navigation">
+              {% if page.previous %}
+                <a class="post-pager-card" href="{{ site.baseurl }}{{ page.previous.url }}" target="_self">
+                  <span class="post-pager-dir">← Previous</span>
+                  <span class="post-pager-title">{{ page.previous.title }}</span>
+                </a>
+              {% else %}
+                <span></span>
+              {% endif %}
+              {% if page.next %}
+                <a class="post-pager-card is-next" href="{{ site.baseurl }}{{ page.next.url }}" target="_self">
+                  <span class="post-pager-dir">Next →</span>
+                  <span class="post-pager-title">{{ page.next.title }}</span>
+                </a>
+              {% endif %}
+            </nav>
+          {% endif %}
+        </footer>
+      </article>
+
+      <aside class="post-toc-aside" id="post-toc-aside" aria-label="Table of contents" hidden>
+        <div class="post-toc-box">
+          <div class="post-toc-title">On this page</div>
+          <nav class="post-toc-nav" id="post-toc-nav"></nav>
+        </div>
+      </aside>
+    </div>
+
+    {% include scripts.html %}
+
+  </body>
+</html>
