@@ -184,7 +184,6 @@ redirect_from:
       </div>
       <ul>
         <li>Lead research on efficient long-sequence modeling — designing <strong>Kwai Summary Attention (KSA, EMNLP 2026 Findings)</strong> and <strong>KSA V2</strong> (C-KSA / S-KSA) for scalable KV-cache compression and sparse long-context prefilling.</li>
-        <li>Build and scale the <strong>OneRec / OpenOneRec</strong> generative recommendation foundation models for industrial deployment and open benchmarks.</li>
         <li>Contribute to <strong>OneReason</strong> and the <strong>KUAISHOU Explorer LLM-Rec Challenge 2026</strong>, advancing reasoning-driven generative recommendation and open model releases.</li>
         <li>Contribute to unified multimodal understanding and generation models, including the <strong>Keye-VL</strong> series and <strong>Kelix</strong>.</li>
       </ul>
