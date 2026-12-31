@@ -109,23 +109,13 @@ redirect_from:
     </li>
     <li class="news-item">
       <span class="news-dot" aria-hidden="true"></span>
-      <span class="news-date">2026.08</span>
-      <span class="news-text">Co-authored paper <a href="https://link.springer.com/article/10.1007/s00530-026-02349-z" rel="noopener noreferrer"><strong>HGACH</strong></a> on semi-supervised cross-modal hashing was published in <em>Multimedia Systems</em> (Springer).</span>
-    </li>
-    <li class="news-item">
-      <span class="news-dot" aria-hidden="true"></span>
       <span class="news-date">2026.06</span>
       <span class="news-text">Released <a href="https://arxiv.org/abs/2606.06260" rel="noopener noreferrer">OneReason Technical Report</a> and open-sourced the <a href="https://huggingface.co/OpenOneRec/OneReason-0.8B-pretrain-competition" rel="noopener noreferrer">OneReason-0.8B Pretrain checkpoint</a>.</span>
     </li>
-    <li class="news-item is-extra">
+    <li class="news-item">
       <span class="news-dot" aria-hidden="true"></span>
       <span class="news-date">2026.02</span>
       <span class="news-text">Released <a href="https://arxiv.org/abs/2602.09843" rel="noopener noreferrer">Kelix Technical Report</a> on discrete vision tokenization for unified multimodal understanding and generation.</span>
-    </li>
-    <li class="news-item is-extra">
-      <span class="news-dot" aria-hidden="true"></span>
-      <span class="news-date">2025.04</span>
-      <span class="news-text">Co-authored paper <a href="https://ieeexplore.ieee.org/abstract/document/10889423/" rel="noopener noreferrer"><strong>RECA</strong></a> for multi-hop VQA was presented at <strong>ICASSP 2025</strong>.</span>
     </li>
     <li class="news-item is-extra">
       <span class="news-dot" aria-hidden="true"></span>
@@ -139,7 +129,7 @@ redirect_from:
     </li>
   </ul>
   <button type="button" class="news-toggle-btn" id="news-toggle" aria-expanded="false">
-    <span class="news-toggle-label">Show earlier news (4)</span>
+    <span class="news-toggle-label">Show earlier news (2)</span>
     <i class="fas fa-chevron-down" aria-hidden="true"></i>
   </button>
 </div>
@@ -163,7 +153,7 @@ redirect_from:
       <span class="date-pill">Graduated</span>
     </div>
     <p>Advised by <a href="http://ubinec.org/zfm/cn/index.html" rel="noopener noreferrer">Prof. Fangming Zhong</a>.
-    Research on multimodal learning, hypergraph-enhanced cross-modal retrieval, and multi-hop visual question answering (published at <strong>ACM MM '23</strong>, <strong>ICASSP '25</strong>, and <em>Multimedia Systems</em> '26).</p>
+    Research focused on cross-modal representation learning.</p>
   </div>
 </div>
 
@@ -222,14 +212,14 @@ redirect_from:
 <h2 class="section-heading">
   <span class="section-icon icon-pub" aria-hidden="true"><i class="fas fa-book-open"></i></span>
   <span class="section-title">Publications</span>
-  <span class="section-subtitle">{{ gs.total_publications }} Papers &amp; Technical Reports</span>
+  <span class="section-subtitle">{{ gs.total_publications }} Selected Papers &amp; Technical Reports</span>
 </h2>
 
 <div class="pub-toolbar">
   <div class="pub-filters" role="group" aria-label="Filter publications">
-    <button type="button" class="pub-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="filter-count">12</span></button>
+    <button type="button" class="pub-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="filter-count">10</span></button>
     <button type="button" class="pub-filter-btn" data-filter="tech-report" aria-pressed="false">Technical Reports <span class="filter-count">9</span></button>
-    <button type="button" class="pub-filter-btn" data-filter="peer-reviewed" aria-pressed="false">Conference &amp; Journal <span class="filter-count">4</span></button>
+    <button type="button" class="pub-filter-btn" data-filter="peer-reviewed" aria-pressed="false">Conferences <span class="filter-count">2</span></button>
     <button type="button" class="pub-filter-btn" data-filter="first-author" aria-pressed="false">First Author <span class="filter-count">1</span></button>
   </div>
   <div class="pub-scholar-note">
@@ -302,25 +292,6 @@ redirect_from:
       <a href="https://arxiv.org/abs/2609.39828" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
       <a href="https://huggingface.co/OpenOneRec" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models &amp; Data</a>
       <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-    </div>
-  </div>
-
-  {% assign p = gs.publications.hgach_mmsj26 %}
-  <div class="publication-item" data-category="peer-reviewed">
-    <div class="pub-header">
-      <div class="pub-badges">
-        <span class="pub-badge venue-journal">Multimedia Systems 2026</span>
-      </div>
-      <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citation</span>
-    </div>
-    <div class="pub-title">
-      <a href="https://link.springer.com/article/10.1007/s00530-026-02349-z" rel="noopener noreferrer">HGACH: Hypergraph Attention Convolutional Hashing for Semi-Supervised Cross-Modal Retrieval</a>
-    </div>
-    <p class="pub-authors">Fangming Zhong, Rui Zhang, Cun Zhu, Haiquan Yu, <strong>Chenglong Chu</strong>, Suhua Zhang</p>
-    <p class="pub-venue-detail">Multimedia Systems, Vol. 32, Issue 4, Article 282, Springer, 2026</p>
-    <p class="pub-summary">Integrates dual hypergraph attention convolution with robust similarity guidance to exploit higher-order cross-modal correlations across both labeled and unlabeled instances.</p>
-    <div class="pub-links">
-      <a href="https://link.springer.com/article/10.1007/s00530-026-02349-z" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> Springer</a>
     </div>
   </div>
 
@@ -436,25 +407,6 @@ redirect_from:
       <a href="https://arxiv.org/abs/2507.01949" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> arXiv</a>
       <a href="https://kwai-keye.github.io/" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
       <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
-    </div>
-  </div>
-
-  {% assign p = gs.publications.reca_icassp25 %}
-  <div class="publication-item" data-category="peer-reviewed">
-    <div class="pub-header">
-      <div class="pub-badges">
-        <span class="pub-badge venue-conf">ICASSP 2025</span>
-      </div>
-      <span class="pub-citation-pill show_paper_citations{% if p.citations == 0 %} is-hidden{% endif %}" data-paper-ids="{{ p.ids }}" data-citations="{{ p.citations }}">{{ p.citations }} citations</span>
-    </div>
-    <div class="pub-title">
-      <a href="https://ieeexplore.ieee.org/abstract/document/10889423/" rel="noopener noreferrer">Retention Enhanced Cross-Modal Attention for Multi-Hop VQA</a>
-    </div>
-    <p class="pub-authors">Zijie Zhu, Feng Ding, <strong>Chenglong Chu</strong>, Fangming Zhong</p>
-    <p class="pub-venue-detail">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP 2025), pp. 1–5</p>
-    <p class="pub-summary">Proposes RECA, combining hypergraph-inspired Retentive Network modules after cross-modal attention fusion with mimicry distillation for knowledge-based multi-hop Visual Question Answering.</p>
-    <div class="pub-links">
-      <a href="https://ieeexplore.ieee.org/abstract/document/10889423/" rel="noopener noreferrer"><i class="fas fa-file-alt" aria-hidden="true"></i> IEEE Xplore</a>
     </div>
   </div>
 

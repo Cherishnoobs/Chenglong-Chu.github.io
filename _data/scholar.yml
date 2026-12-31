@@ -4,7 +4,7 @@ profile_url: "https://scholar.google.com/citations?user=O_merfAAAAAJ&hl=en"
 citedby: 584
 h_index: 9
 i10_index: 8
-total_publications: 12
+total_publications: 10
 
 yearly_citations:
   - year: 2024
@@ -27,9 +27,6 @@ publications:
   llmrec_challenge26:
     ids: "O_merfAAAAAJ:9ZlFYXVOiuMC"
     citations: 2
-  hgach_mmsj26:
-    ids: "O_merfAAAAAJ:mVmsd5A6BfQC"
-    citations: 1
   onereason:
     ids: "O_merfAAAAAJ:kNdYIx-mwKoC"
     citations: 34
@@ -48,9 +45,6 @@ publications:
   keye_vl:
     ids: "O_merfAAAAAJ:_kc_bZDykSQC"
     citations: 71
-  reca_icassp25:
-    ids: "O_merfAAAAAJ:4DMP91E08xMC"
-    citations: 2
   hghash_mm23:
     ids: "O_merfAAAAAJ:Wp0gIr-vW9MC"
     citations: 32
