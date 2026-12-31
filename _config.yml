@@ -6,8 +6,8 @@
 # `jekyll serve`. If you change this file, please restart the server process.
 
 # Site Settings
-title                    : "Chenglong Chu (储成龙)"
-description              : "Engineer @ Kwai OneRec Team · Generative Recommendation, Long-Sequence Modeling (KSA), and Unified Multimodal Models (Keye-VL / Kelix)"
+title                    : "Cherish's Log"
+description              : "Chenglong Chu (储成龙) · Engineer @ Kwai OneRec Team · Generative Recommendation, Long-Sequence Modeling (KSA), and Unified Multimodal Models (Keye-VL / Kelix)"
 url                      : "https://cherishnoobs.github.io"
 baseurl                  : "/Chenglong-Chu.github.io"
 repository               : "Cherishnoobs/Chenglong-Chu.github.io"

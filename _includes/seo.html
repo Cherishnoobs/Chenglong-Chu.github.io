@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ site.title }}">
+<meta property="og:title" content="{{ site.title }}{% if site.author.name %} · {{ site.author.name }}{% endif %}">
 
 {% if canonical_url %}
   <link rel="canonical" href="{{ canonical_url }}">
