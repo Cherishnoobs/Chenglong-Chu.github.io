@@ -66,7 +66,9 @@ author_profile: true
     {% endfor %}
   {% else %}
     <div class="blog-empty-card">
-      <p>No posts published yet. Drop a Markdown file into <code>_posts/YYYY-MM-DD-title.md</code> to publish your first note.</p>
+      <div class="blog-empty-icon" aria-hidden="true"><i class="fas fa-feather-alt"></i></div>
+      <p class="blog-empty-title">Coming soon</p>
+      <p class="blog-empty-sub">Notes on long-sequence modeling, LLM4Rec, and multimodal systems are on the way.</p>
     </div>
   {% endif %}
 </div>
