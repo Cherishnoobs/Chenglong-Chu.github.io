@@ -37,10 +37,10 @@ math: true   # enables KaTeX LaTeX rendering for this post only
 ---
 ```
 
-Inline math like $\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$ and display equations render automatically when `math: true` is set:
+Inline math like $\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V$ and display equations render automatically when `math: true` is set:
 
 $$
-\text{KV Memory}_{\text{KSA}} = \mathcal{O}\!\left(\frac{n}{k} \cdot d\right) \quad \text{with } k\text{-token chunk summary compression}
+\text{KV Memory}_{\text{KSA}} = \mathcal{O}\left(\frac{n}{k} \cdot d\right) \quad \text{with } k\text{-token chunk summary compression}
 $$
 
 More deep-dive posts coming soon.

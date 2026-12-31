@@ -241,11 +241,13 @@
         if (typeof count !== 'number' || count <= 0) return;
         var text = formatStars(count);
         (byRepo[repo] || []).forEach(function (a) {
-          if (a.querySelector('.gh-star-badge')) return;
-          var badge = document.createElement('span');
-          badge.className = 'gh-star-badge';
+          var badge = a.querySelector('.gh-star-badge');
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'gh-star-badge';
+            a.appendChild(badge);
+          }
           badge.innerHTML = '<i class="fas fa-star" aria-hidden="true"></i> ' + text;
-          a.appendChild(badge);
         });
       }
 

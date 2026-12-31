@@ -1446,10 +1446,13 @@ html[data-theme="dark"] {
 
 .publication-list {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.82rem;
 }
 
 .publication-item {
+    min-width: 0;
+    max-width: 100%;
     padding: 1.05rem 1.2rem;
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -1871,6 +1874,8 @@ html[data-theme="dark"] {
 }
 
 .pub-bibtex-box {
+    max-width: 100%;
+    min-width: 0;
     margin-top: 0.72rem;
     border: 1px solid var(--border);
     border-radius: 11px;
@@ -1882,6 +1887,8 @@ html[data-theme="dark"] {
     }
 
     pre {
+        display: block;
+        max-width: 100%;
         margin: 0;
         padding: 0.7rem 0.9rem;
         background: transparent;
@@ -2410,15 +2417,43 @@ html[data-theme="dark"] .icon-blog {
 
     blockquote {
         margin: 1.35rem 0;
-        padding: 0.85rem 1.15rem;
+        padding: 0.9rem 1.2rem;
         border-left: 3px solid var(--accent);
         border-radius: 0 12px 12px 0;
         background: var(--accent-soft);
-        color: var(--ink-secondary);
+        color: var(--ink);
         font-style: normal;
+
+        p {
+            color: inherit;
+        }
 
         p:last-child {
             margin-bottom: 0;
+        }
+    }
+
+    /* Reset legacy Minimal Mistakes _syntax.scss wrapper so code blocks render as a single clean card */
+    div.highlighter-rouge,
+    figure.highlight {
+        margin: 1.2rem 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+
+        &:before {
+            display: none;
+            content: none;
+        }
+
+        .highlight {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            font-size: 1rem;
+            line-height: 1.62;
         }
     }
 
@@ -2439,14 +2474,14 @@ html[data-theme="dark"] .icon-blog {
 
     pre {
         margin: 0;
-        padding: 1rem 1.1rem;
+        padding: 1rem 4.5rem 1rem 1.1rem;
         border: 1px solid var(--border);
         border-radius: 12px;
         background: var(--surface-soft);
         color: var(--ink);
         font-family: $monospace;
-        font-size: 0.84rem;
-        line-height: 1.62;
+        font-size: 0.86rem;
+        line-height: 1.65;
         overflow-x: auto;
 
         code {
@@ -2495,6 +2530,30 @@ html[data-theme="dark"] .icon-blog {
 .code-wrap {
     position: relative;
     margin: 1.2rem 0;
+}
+
+/* Crisp high-contrast Rouge syntax colors in Dark Mode */
+html[data-theme="dark"] .post-body {
+    blockquote {
+        background: rgba(59, 130, 246, 0.16);
+        color: #f1f5f9;
+        border-left-color: #60a5fa;
+    }
+
+    pre {
+        background: #0d1526;
+        border-color: #243554;
+        color: #e2e8f0;
+    }
+
+    .highlight {
+        .c, .c1, .cm, .cs { color: #94a3b8; }
+        .k, .kd, .kn, .kp, .kr, .kt, .kc { color: #c4b5fd; }
+        .na, .nt, .nb, .nc, .nf, .no, .nv { color: #7dd3fc; }
+        .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx, .sr, .ss { color: #86efac; }
+        .m, .mf, .mh, .mi, .mo, .il { color: #fcd34d; }
+        .o, .p, .n, .pi { color: #cbd5e1; }
+    }
 }
 
 .code-copy-btn {

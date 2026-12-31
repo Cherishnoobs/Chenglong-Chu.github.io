@@ -246,7 +246,7 @@ redirect_from:
     <p class="pub-summary">Introduces <strong>Compressed KSA (C-KSA)</strong> and <strong>Sparse KSA (S-KSA)</strong>, using summary tokens as both compressed KV memory and block-level sparse indexers; reduces resident KV cache by <strong>40.4%</strong> at 128K context with <strong>1.51× prefill</strong> and <strong>1.27× decode</strong> throughput gains.</p>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2610.18654" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
-      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/KSA"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/KSA"><i class="fab fa-github" aria-hidden="true"></i> Code<span class="gh-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ gs.github_stars.ksa }}</span></a>
       <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
       <button type="button" class="pub-bibtex-btn" data-bibtex-key="ksa_v2" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
@@ -273,7 +273,7 @@ redirect_from:
     <p class="pub-summary">Periodic learnable summary tokens with chunk-level attention for O(n/k) long-sequence compression; orthogonal to GQA and MLA with up to <strong>8× KV-cache compression</strong>, while Hybrid-KSA outperforms Hybrid-GDN by <strong>+5.48%</strong> on RULER-128K.</p>
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2604.24432" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
-      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/KSA"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kuaishou-OneRec/KSA" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/KSA"><i class="fab fa-github" aria-hidden="true"></i> Code<span class="gh-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ gs.github_stars.ksa }}</span></a>
       <a href="https://huggingface.co/collections/OpenOneRec/KSA" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
       <button type="button" class="pub-bibtex-btn" data-bibtex-key="ksa_v1" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
@@ -295,7 +295,7 @@ redirect_from:
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2609.39828" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://huggingface.co/OpenOneRec" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models &amp; Data</a>
-      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/OpenOneRec"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/OpenOneRec"><i class="fab fa-github" aria-hidden="true"></i> Code<span class="gh-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ gs.github_stars.openonerec }}</span></a>
       <button type="button" class="pub-bibtex-btn" data-bibtex-key="llmrec_challenge26" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
@@ -355,7 +355,7 @@ redirect_from:
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2512.24762" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://huggingface.co/OpenOneRec" rel="noopener noreferrer"><i class="fas fa-cube" aria-hidden="true"></i> Models</a>
-      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/OpenOneRec"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kuaishou-OneRec/OpenOneRec" rel="noopener noreferrer" data-gh-repo="Kuaishou-OneRec/OpenOneRec"><i class="fab fa-github" aria-hidden="true"></i> Code<span class="gh-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ gs.github_stars.openonerec }}</span></a>
       <button type="button" class="pub-bibtex-btn" data-bibtex-key="openonerec" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
@@ -376,7 +376,7 @@ redirect_from:
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2509.01563" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://kwai-keye.github.io/" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
-      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer" data-gh-repo="Kwai-Keye/Keye"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer" data-gh-repo="Kwai-Keye/Keye"><i class="fab fa-github" aria-hidden="true"></i> Code<span class="gh-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ gs.github_stars.keye }}</span></a>
       <button type="button" class="pub-bibtex-btn" data-bibtex-key="keye_vl_1_5" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
@@ -416,7 +416,7 @@ redirect_from:
     <div class="pub-links">
       <a href="https://arxiv.org/abs/2507.01949" rel="noopener noreferrer"><i class="fas fa-scroll" aria-hidden="true"></i> Tech Report</a>
       <a href="https://kwai-keye.github.io/" rel="noopener noreferrer"><i class="fas fa-globe" aria-hidden="true"></i> Project</a>
-      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer" data-gh-repo="Kwai-Keye/Keye"><i class="fab fa-github" aria-hidden="true"></i> Code</a>
+      <a href="https://github.com/Kwai-Keye/Keye" rel="noopener noreferrer" data-gh-repo="Kwai-Keye/Keye"><i class="fab fa-github" aria-hidden="true"></i> Code<span class="gh-star-badge"><i class="fas fa-star" aria-hidden="true"></i> {{ gs.github_stars.keye }}</span></a>
       <button type="button" class="pub-bibtex-btn" data-bibtex-key="keye_vl" aria-expanded="false"><i class="fas fa-quote-right" aria-hidden="true"></i> BibTeX</button>
     </div>
   </div>
